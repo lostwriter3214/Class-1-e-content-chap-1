@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What is Long? What is Round? — Interactive Chapter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky:#4FB8E8;
+    --sun:#FFC738;
+    --grass:#5FBF8F;
+    --coral:#FF6F59;
+    --berry:#A8477A;
+    --cream:#FFF8EC;
+    --ink:#2C2A26;
+    --card:#FFFFFF;
+    --round-r: 999px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    padding-bottom:80px;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2',cursive;}
+  img,svg{max-width:100%;}
+  button{font-family:inherit; cursor:pointer; border:none;}
+  .visually-hidden{position:absolute; width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  /* ---------- floating shape background ---------- */
+  .float-shapes{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .fshape{position:absolute; opacity:.16; animation:drift linear infinite;}
+  @keyframes drift{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(-120vh) rotate(360deg);}
+  }
+
+  /* ---------- top nav ---------- */
+  .navbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(255,248,236,.92);
+    backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 18px;
+    border-bottom:3px dashed var(--berry);
+  }
+  .navbar .brand{font-family:'Baloo 2'; font-weight:800; font-size:1.05rem; color:var(--berry); display:flex; align-items:center; gap:8px;}
+  .navbar .brand .dot{width:14px;height:14px;border-radius:50%;background:var(--coral); display:inline-block;}
+  .progress-badge{
+    display:flex; align-items:center; gap:6px;
+    background:var(--sun); color:var(--ink);
+    padding:6px 14px; border-radius:var(--round-r);
+    font-weight:700; font-size:.85rem;
+    box-shadow:0 3px 0 #d99f0a;
+  }
+
+  /* ---------- section shell ---------- */
+  section{
+    position:relative; z-index:1;
+    max-width:820px; margin:0 auto; padding:60px 20px 20px;
+  }
+  .eyebrow{
+    display:inline-block; font-weight:700; font-size:.75rem; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--berry); margin-bottom:8px;
+  }
+  .sec-title{font-size:1.9rem; font-weight:800; margin-bottom:6px; color:var(--ink);}
+  .sec-title.round-frame{
+    display:inline-block; padding:10px 26px; border-radius:var(--round-r);
+    background:var(--sky); color:#fff;
+  }
+  .sec-title.long-frame{
+    display:inline-block; padding:10px 26px; border-radius:14px 4px 14px 4px;
+    background:var(--coral); color:#fff;
+  }
+  .sec-sub{color:#6b6558; font-size:.95rem; margin-bottom:26px;}
+
+  .divider-round{height:8px; border-radius:99px; background:linear-gradient(90deg,var(--sky),var(--grass)); margin:50px 0 0; width:60px; margin-inline:auto;}
+  .divider-long{height:3px; background-image:repeating-linear-gradient(90deg,var(--coral) 0 14px, transparent 14px 22px); margin:50px auto 0; width:100%;}
+
+  /* ---------- cover ---------- */
+  .cover{
+    min-height:88vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding-top:20px;
+  }
+  .chip-num{
+    width:64px; height:64px; border-radius:50%; background:var(--coral); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-family:'Baloo 2'; font-weight:800; font-size:1.8rem;
+    margin-bottom:18px; box-shadow:0 5px 0 #c9503f;
+  }
+  .cover h1{font-size:clamp(2.1rem,7vw,3.4rem); line-height:1.08; font-weight:800;}
+  .cover h1 span{color:var(--sky);}
+  .cover .hindi{font-size:1.3rem; color:var(--berry); margin-top:10px; font-weight:600;}
+  .cover p{max-width:480px; margin:18px auto 26px; color:#6b6558;}
+  .cta{
+    background:var(--grass); color:#fff; padding:14px 34px; border-radius:var(--round-r);
+    font-family:'Baloo 2'; font-weight:700; font-size:1.05rem; box-shadow:0 5px 0 #3d8f68;
+    transition:transform .15s;
+  }
+  .cta:active{transform:translateY(3px); box-shadow:0 2px 0 #3d8f68;}
+  .hero-shapes{display:flex; gap:18px; margin-top:34px;}
+  .hero-shapes .hs{width:46px;height:46px; animation:bob 3s ease-in-out infinite;}
+  .hero-shapes .hs:nth-child(2){animation-delay:.3s;}
+  .hero-shapes .hs:nth-child(3){animation-delay:.6s;}
+  .hero-shapes .hs:nth-child(4){animation-delay:.9s;}
+  @keyframes bob{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
+
+  /* ---------- card ---------- */
+  .card{
+    background:var(--card); border-radius:22px; padding:24px;
+    box-shadow:0 10px 26px rgba(43,41,34,.08);
+    border:2px solid rgba(43,41,34,.05);
+  }
+
+  /* ---------- narration / voice recorder ---------- */
+  .narration-box{
+    background:#FFF3DD; border-radius:18px; padding:18px 20px; margin:16px 0;
+    border-left:6px solid var(--sun);
+  }
+  .narration-box p{font-size:1.02rem; line-height:1.55;}
+  .rec-controls{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  .rec-btn{
+    display:flex; align-items:center; gap:8px;
+    background:var(--coral); color:#fff; padding:9px 16px; border-radius:var(--round-r);
+    font-weight:600; font-size:.85rem;
+  }
+  .rec-btn.recording{background:#c9302c; animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.6;}}
+  .rec-btn[disabled]{opacity:.45; cursor:not-allowed;}
+  .rec-dot{width:9px;height:9px;border-radius:50%;background:#fff;}
+  .rec-status{font-size:.8rem; color:#7a7566;}
+  audio.rec-player{height:34px; max-width:220px;}
+
+  /* ---------- speech bubble cycler ---------- */
+  .circle-scene{
+    display:flex; flex-direction:column; align-items:center; gap:20px; padding:20px 0 6px;
+  }
+  .didi{
+    width:110px; height:110px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #f4c9a6, #e3a06e);
+    display:flex; align-items:center; justify-content:center; font-size:2.6rem;
+    box-shadow:0 6px 0 #c9835a;
+  }
+  .bubble{
+    background:#fff; border:3px solid var(--sky); border-radius:20px; padding:16px 22px;
+    max-width:420px; text-align:center; font-weight:600; font-size:1.05rem; position:relative;
+    min-height:70px; display:flex; align-items:center; justify-content:center;
+    transition:opacity .35s ease;
+  }
+  .bubble-dots{display:flex; gap:8px; margin-top:4px;}
+  .bdot{width:9px;height:9px;border-radius:50%; background:#ddd6c4; cursor:pointer;}
+  .bdot.active{background:var(--sky);}
+
+  /* ---------- sort game ---------- */
+  .sort-wrap{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:10px;}
+  @media (max-width:560px){.sort-wrap{grid-template-columns:1fr;}}
+  .drop-zone{
+    min-height:170px; border:3px dashed var(--sky); border-radius:26px;
+    display:flex; flex-wrap:wrap; gap:10px; align-content:flex-start; padding:16px;
+    background:#eef8fc;
+  }
+  .drop-zone.long-zone{border-radius:16px 4px 16px 4px; border-color:var(--coral); background:#fff1ee;}
+  .drop-zone .dz-label{width:100%; font-family:'Baloo 2'; font-weight:700; color:var(--sky); margin-bottom:4px;}
+  .drop-zone.long-zone .dz-label{color:var(--coral);}
+  .item-pool{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; justify-content:center;}
+  .item-chip{
+    background:var(--cream); border:2px solid #e6dfc9; border-radius:16px;
+    padding:10px 14px; font-size:1.6rem; display:flex; flex-direction:column; align-items:center; gap:4px;
+    cursor:grab; user-select:none; touch-action:none;
+  }
+  .item-chip span.lbl{font-size:.62rem; font-weight:600; color:#7a7566; font-family:'Poppins';}
+  .item-chip.placed{cursor:default;}
+  .item-chip.wrong{animation:shake .4s;}
+  @keyframes shake{25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+  .zone-hint{font-size:.72rem; color:#9a927e; text-align:center; margin-top:6px;}
+
+  /* ---------- match game ---------- */
+  .match-grid{display:flex; gap:40px; justify-content:center; margin-top:16px; flex-wrap:wrap;}
+  .match-col{display:flex; flex-direction:column; gap:14px;}
+  .match-item{
+    background:#fff; border:2px solid #e6dfc9; border-radius:16px; padding:12px 16px;
+    font-size:1.7rem; display:flex; align-items:center; gap:10px; cursor:pointer; min-width:150px;
+    transition:.15s;
+  }
+  .match-item span.name{font-size:.78rem; font-family:'Poppins'; font-weight:600; color:#6b6558;}
+  .match-item.selected{border-color:var(--sky); background:#eef8fc;}
+  .match-item.matched{border-color:var(--grass); background:#eafaf1; opacity:.7;}
+  .match-item.wrong-flash{animation:shake .4s; border-color:var(--coral);}
+
+  /* ---------- MCQ tick game ---------- */
+  .mcq-block{margin-bottom:30px; padding-bottom:26px; border-bottom:2px dashed #ecdfc4;}
+  .mcq-block:last-child{border-bottom:none;}
+  .mcq-q{font-weight:700; font-family:'Baloo 2'; font-size:1.15rem; margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .mcq-q .target{font-size:2rem;}
+  .mcq-options{display:flex; gap:14px; flex-wrap:wrap;}
+  .mcq-opt{
+    background:#fff; border:3px solid #e6dfc9; border-radius:18px; padding:16px;
+    display:flex; flex-direction:column; align-items:center; gap:6px; width:110px;
+  }
+  .mcq-opt .emo{font-size:2.2rem;}
+  .mcq-opt .circle-check{
+    width:26px;height:26px;border-radius:50%; border:2px solid #cfc6ac; display:flex; align-items:center; justify-content:center;
+    font-size:.8rem; color:#fff;
+  }
+  .mcq-opt.correct{border-color:var(--grass); background:#eafaf1;}
+  .mcq-opt.correct .circle-check{background:var(--grass); border-color:var(--grass);}
+  .mcq-opt.incorrect{border-color:var(--coral); background:#fff1ee;}
+  .mcq-opt.incorrect .circle-check{background:var(--coral); border-color:var(--coral);}
+  .mcq-opt.disabled{opacity:.55;}
+
+  /* ---------- story ---------- */
+  .story-viewer{position:relative; border-radius:24px; overflow:hidden; background:linear-gradient(180deg,#cdeeff,#eafff0);
+    min-height:340px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px; text-align:center;}
+  .story-emoji{font-size:4.4rem; margin-bottom:14px;}
+  .story-text{font-size:1.12rem; font-weight:600; max-width:520px; line-height:1.6;}
+  .story-nav{display:flex; align-items:center; gap:16px; justify-content:center; margin-top:18px;}
+  .story-btn{
+    background:var(--berry); color:#fff; width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:1.2rem;
+  }
+  .story-btn[disabled]{opacity:.3;}
+  .story-progress{display:flex; gap:6px;}
+  .sp-dot{width:8px;height:8px;border-radius:50%; background:#d8d0ba;}
+  .sp-dot.active{background:var(--berry); width:22px; border-radius:99px;}
+
+  /* ---------- roll/slide game ---------- */
+  .rs-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; margin-top:16px;}
+  .rs-card{background:#fff; border:2px solid #e6dfc9; border-radius:18px; padding:16px; text-align:center;}
+  .rs-card .emo{font-size:2.4rem;}
+  .rs-card .name{font-size:.8rem; font-weight:600; color:#6b6558; margin:6px 0 10px;}
+  .rs-btns{display:flex; gap:6px; justify-content:center;}
+  .rs-btn{
+    font-size:.72rem; font-weight:700; padding:6px 9px; border-radius:10px;
+    background:#f1ece0; color:#6b6558;
+  }
+  .rs-btn.chosen-correct{background:var(--grass); color:#fff;}
+  .rs-btn.chosen-wrong{background:var(--coral); color:#fff;}
+
+  /* ---------- project cards ---------- */
+  .project-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:16px;}
+  .project-card{background:#fff; border-radius:20px; padding:20px; border:2px solid #e6dfc9;}
+  .project-card .icon{font-size:2.1rem; margin-bottom:8px;}
+  .project-card h3{font-size:1.02rem; margin-bottom:6px;}
+  .project-card p{font-size:.85rem; color:#6b6558; line-height:1.5;}
+
+  /* ---------- teacher note ---------- */
+  .teacher-note{
+    background:#1F6F5C; color:#eafff2; border-radius:16px; padding:16px 20px; margin-top:20px;
+    font-size:.85rem; display:flex; gap:12px; align-items:flex-start; line-height:1.5;
+  }
+  .teacher-note .tnicon{font-size:1.4rem;}
+
+  /* ---------- confetti ---------- */
+  .confetti-piece{position:fixed; top:-10px; z-index:200; border-radius:2px; pointer-events:none; animation:fall 1.8s linear forwards;}
+  @keyframes fall{to{transform:translateY(105vh) rotate(560deg); opacity:.2;}}
+
+  footer{text-align:center; padding:40px 20px 10px; color:#9a927e; font-size:.8rem;}
+</style>
+</head>
+<body>
+
+<div class="float-shapes" id="floatShapes"></div>
+
+<nav class="navbar">
+  <div class="brand"><span class="dot"></span> Ch. 1 — Long &amp; Round</div>
+  <div class="progress-badge">⭐ <span id="starCount">0</span>/8</div>
+</nav>
+
+<!-- COVER -->
+<section class="cover" id="cover">
+  <div class="chip-num">2</div>
+  <h1>What is Long? <br><span>What is Round?</span></h1>
+  <div class="hindi">लंबी चीज़, गोल चीज़ — चलो खेलते हैं!</div>
+  <p>Vidya didi's circle game, a sorting adventure, a matching puzzle, a wolf who couldn't catch a clever lamb, and a roll‑or‑slide challenge — all in one place. Tap through, play, and record your own voice for each part!</p>
+  <a href="#look-around" class="cta">Start Playing ▸</a>
+  <div class="hero-shapes">
+    <div class="hs" style="background:var(--sky); border-radius:50%;"></div>
+    <div class="hs" style="background:var(--coral); border-radius:6px;"></div>
+    <div class="hs" style="background:var(--sun); border-radius:50%;"></div>
+    <div class="hs" style="background:var(--grass); border-radius:6px;"></div>
+  </div>
+</section>
+
+<!-- LOOK AROUND -->
+<section id="look-around">
+  <div class="eyebrow">Look Around</div>
+  <h2 class="sec-title round-frame">Sit in a circle 🟢</h2>
+  <p class="sec-sub">Vidya didi asked all the children to sit in a circle and call out things that are long or round.</p>
+
+  <div class="card">
+    <div class="circle-scene">
+      <div class="didi">👩🏽‍🏫</div>
+      <div class="bubble" id="bubbleText"></div>
+      <div class="bubble-dots" id="bubbleDots"></div>
+    </div>
+  </div>
+
+  <div class="narration-box">
+    <p>📖 <strong>Read aloud for your recording:</strong> "What is long? What is round? Look around, look around! My pencil box is long and my ball is round. My legs are long and my face is round."</p>
+    <div class="rec-controls" data-rec-id="look-around"></div>
+  </div>
+
+  <div class="teacher-note">
+    <div class="tnicon">🧑‍🏫</div>
+    <div><strong>For the grown-up reading along:</strong> let the child name a new long or round thing each time — no repeats! Some kids may call a tumbler "long", others "round" — both views are worth talking through.</div>
+  </div>
+</section>
+
+<div class="divider-round"></div>
+
+<!-- SORT GAME -->
+<section id="sort-game">
+  <div class="eyebrow">Think and Do · A</div>
+  <h2 class="sec-title long-frame">Sort them out 📦</h2>
+  <p class="sec-sub">Tap an object, then tap the circle for round things or the box for long things.</p>
+
+  <div class="card">
+    <div class="item-pool" id="itemPool"></div>
+    <div class="sort-wrap">
+      <div class="drop-zone" id="zoneRound" data-zone="round">
+        <div class="dz-label">◯ Round things</div>
+      </div>
+      <div class="drop-zone long-zone" id="zoneLong" data-zone="long">
+        <div class="dz-label">▭ Long things</div>
+      </div>
+    </div>
+    <p class="zone-hint" id="sortStatus">0 / 8 sorted</p>
+  </div>
+
+  <div class="narration-box">
+    <p>📖 <strong>Say it out loud:</strong> "A ball is round. A pencil box is long. Let's sort everything!"</p>
+    <div class="rec-controls" data-rec-id="sort-game"></div>
+  </div>
+</section>
+
+<div class="divider-long"></div>
+
+<!-- MATCH GAME -->
+<section id="match-game">
+  <div class="eyebrow">Think and Do · B</div>
+  <h2 class="sec-title round-frame">Match the shapes 🔗</h2>
+  <p class="sec-sub">Tap two objects that share the same shape.</p>
+
+  <div class="card">
+    <div class="match-grid">
+      <div class="match-col" id="matchColLeft"></div>
+      <div class="match-col" id="matchColRight"></div>
+    </div>
+    <p class="zone-hint" id="matchStatus" style="margin-top:20px;">0 / 4 pairs matched</p>
+  </div>
+
+  <div class="narration-box">
+    <p>📖 <strong>Say it out loud:</strong> "A candle and a drum are both round-and-long — that's a cylinder! A party cap and an ice-cream cone are both cones!"</p>
+    <div class="rec-controls" data-rec-id="match-game"></div>
+  </div>
+</section>
+
+<div class="divider-round"></div>
+
+<!-- TICK GAME -->
+<section id="tick-game">
+  <div class="eyebrow">Think and Do · C–F</div>
+  <h2 class="sec-title long-frame">Tick the matching shape ✔️</h2>
+  <p class="sec-sub">Which object has the same shape as the picture shown?</p>
+
+  <div class="card" id="mcqContainer"></div>
+
+  <div class="narration-box">
+    <p>📖 <strong>Say it out loud:</strong> "This one is round like a ball. This one is a cone like my birthday cap!"</p>
+    <div class="rec-controls" data-rec-id="tick-game"></div>
+  </div>
+</section>
+
+<div class="divider-long"></div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="eyebrow">Story Time</div>
+  <h2 class="sec-title round-frame">The Wise Grandmother 🐑</h2>
+  <p class="sec-sub">Tap the arrows to move through the story. Read each page aloud and record your voice!</p>
+
+  <div class="card">
+    <div class="story-viewer">
+      <div class="story-emoji" id="storyEmoji">🐑</div>
+      <div class="story-text" id="storyText"></div>
+    </div>
+    <div class="story-nav">
+      <button class="story-btn" id="storyPrev" aria-label="Previous page">◂</button>
+      <div class="story-progress" id="storyDots"></div>
+      <button class="story-btn" id="storyNext" aria-label="Next page">▸</button>
+    </div>
+  </div>
+
+  <div class="narration-box">
+    <p>🎭 <strong>Tip:</strong> use a squeaky voice for the lamb, a growly voice for the wolf, and a warm voice for grandmother. Record the whole story below!</p>
+    <div class="rec-controls" data-rec-id="story"></div>
+  </div>
+
+  <div class="teacher-note">
+    <div class="tnicon">🧑‍🏫</div>
+    <div>Ask children to enact the story, and discuss why the <em>dholak</em> rolled so fast downhill — talk about its round shape and the sloping path from the jungle to grandmother's house.</div>
+  </div>
+</section>
+
+<div class="divider-round"></div>
+
+<!-- ROLL OR SLIDE -->
+<section id="slide-game">
+  <div class="eyebrow">Let us Slide</div>
+  <h2 class="sec-title long-frame">Roll it or slide it? 🎳</h2>
+  <p class="sec-sub">A striker on a carrom board slides. A ball rolls. Decide for each object below — some can do both!</p>
+
+  <div class="card">
+    <div class="rs-grid" id="rsGrid"></div>
+    <p class="zone-hint" id="rsStatus" style="margin-top:16px;">0 / 8 answered</p>
+  </div>
+
+  <div class="narration-box">
+    <p>📖 <strong>Say it out loud:</strong> "My striker rolled instead of sliding! A ball rolls, a book slides, and a glass can do both."</p>
+    <div class="rec-controls" data-rec-id="slide-game"></div>
+  </div>
+
+  <div class="teacher-note">
+    <div class="tnicon">🧑‍🏫</div>
+    <div>Ask children about objects at home or school that roll <em>and</em> slide, and which features (round edges, flat surfaces) make that happen on a plain surface.</div>
+  </div>
+</section>
+
+<div class="divider-long"></div>
+
+<!-- PROJECT WORK -->
+<section id="project">
+  <div class="eyebrow">Project Work</div>
+  <h2 class="sec-title round-frame">Make something! 🎨</h2>
+  <p class="sec-sub">No screen needed for this part — go build with things around your house.</p>
+
+  <div class="project-grid">
+    <div class="project-card">
+      <div class="icon">🎭</div>
+      <h3>Box Puppet</h3>
+      <p>Collect a shoe box or food box. Make a slit, draw eyes, nose and mouth, and put on a puppet show of your favourite story.</p>
+    </div>
+    <div class="project-card">
+      <div class="icon">🏗️</div>
+      <h3>Tallest Tower</h3>
+      <p>Build towers using different-shaped objects. Which shapes make the tallest, most stable tower — round ones or long ones?</p>
+    </div>
+    <div class="project-card">
+      <div class="icon">🧱</div>
+      <h3>Clay Shapes</h3>
+      <p>Roll clay into balls, logs, boxes and cones. Feel how each shape rolls, slides, or just sits still.</p>
+    </div>
+    <div class="project-card">
+      <div class="icon">🚌</div>
+      <h3>Build Anything</h3>
+      <p>Use notebooks, water bottles, pencil boxes, birthday caps, funnels or waste boxes to build a house, robot, or bus.</p>
+    </div>
+  </div>
+</section>
+
+<section id="finish" style="text-align:center; padding-top:50px;">
+  <div class="card">
+    <h2 class="sec-title round-frame" style="margin-bottom:14px;">Well done! ⭐</h2>
+    <p class="sec-sub">You explored long &amp; round shapes just like Vidya didi's class. Scroll back up anytime to replay a game or re-record your voice.</p>
+    <p style="font-weight:700; color:var(--berry);" id="finalScore"></p>
+  </div>
+</section>
+
+<footer>Based on NCERT Class 1 EVS, Chapter 2 — "What is Long? What is Round?" · Made for practice &amp; fun, not an official NCERT product.</footer>
+
+<script>
+/* ---------------- floating background shapes ---------------- */
+(function(){
+  const wrap = document.getElementById('floatShapes');
+  const colors = ['#4FB8E8','#FFC738','#5FBF8F','#FF6F59','#A8477A'];
+  for(let i=0;i<14;i++){
+    const el = document.createElement('div');
+    el.className='fshape';
+    const size = 18 + Math.random()*36;
+    const round = Math.random() > 0.5;
+    el.style.width = size+'px';
+    el.style.height = size+'px';
+    el.style.left = Math.random()*100+'vw';
+    el.style.top = (100 + Math.random()*20)+'vh';
+    el.style.background = colors[Math.floor(Math.random()*colors.length)];
+    el.style.borderRadius = round ? '50%' : '6px';
+    el.style.animationDuration = (14 + Math.random()*14)+'s';
+    el.style.animationDelay = (Math.random()*10)+'s';
+    wrap.appendChild(el);
+  }
+})();
+
+/* ---------------- star / progress tracking ---------------- */
+let stars = { sort:false, match:false, tick:false, roll:false, look:false, story:false, project:false, cover:false };
+function totalStars(){ return Object.values(stars).filter(Boolean).length; }
+function markDone(key){
+  if(!stars[key]){ stars[key]=true; renderStars(); confettiBurst(); }
+}
+function renderStars(){
+  document.getElementById('starCount').textContent = totalStars();
+  document.getElementById('finalScore').textContent = totalStars() >= 6 ? "You earned "+totalStars()+"/8 stars — shape master! 🌟" : "You earned "+totalStars()+"/8 stars so far — keep going!";
+}
+function confettiBurst(){
+  const colors=['#4FB8E8','#FFC738','#5FBF8F','#FF6F59','#A8477A'];
+  for(let i=0;i<24;i++){
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.left=Math.random()*100+'vw';
+    p.style.width=(6+Math.random()*6)+'px';
+    p.style.height=(6+Math.random()*6)+'px';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration=(1.2+Math.random()*1)+'s';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),2200);
+  }
+}
+renderStars();
+
+/* ---------------- Look Around bubble cycler ---------------- */
+(function(){
+  const lines = [
+    "What is long? What is round? Look around, look around.",
+    "My pencil box is long and my ball is round. Look around, look around.",
+    "My legs are long and my face is round. Look around, look around."
+  ];
+  const bubble = document.getElementById('bubbleText');
+  const dotsWrap = document.getElementById('bubbleDots');
+  let idx = 0;
+  lines.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='bdot'+(i===0?' active':'');
+    d.addEventListener('click',()=>setIdx(i));
+    dotsWrap.appendChild(d);
+  });
+  function setIdx(i){
+    idx=i;
+    bubble.style.opacity=0;
+    setTimeout(()=>{ bubble.textContent = lines[idx]; bubble.style.opacity=1; },250);
+    [...dotsWrap.children].forEach((d,j)=>d.classList.toggle('active', j===idx));
+    markDone('look');
+  }
+  setIdx(0);
+  setInterval(()=> setIdx((idx+1)%lines.length), 4200);
+})();
+
+/* ---------------- Sort game ---------------- */
+(function(){
+  const items = [
+    {e:'⚽',n:'Ball',type:'round'},
+    {e:'🍊',n:'Orange',type:'round'},
+    {e:'🍉',n:'Watermelon',type:'round'},
+    {e:'🟡',n:'Coin',type:'round'},
+    {e:'📏',n:'Ruler',type:'long'},
+    {e:'🧴',n:'Bottle',type:'long'},
+    {e:'📦',n:'Pencil box',type:'long'},
+    {e:'🕯️',n:'Candle',type:'long'}
+  ];
+  const pool = document.getElementById('itemPool');
+  const zRound = document.getElementById('zoneRound');
+  const zLong = document.getElementById('zoneLong');
+  const statusEl = document.getElementById('sortStatus');
+  let placed = 0;
+
+  items.forEach((it,i)=>{
+    const chip = document.createElement('div');
+    chip.className='item-chip';
+    chip.dataset.type = it.type;
+    chip.dataset.id = i;
+    chip.innerHTML = `${it.e}<span class="lbl">${it.n}</span>`;
+    chip.addEventListener('click', ()=>{
+      if(chip.classList.contains('placed')) return;
+      selectForSort(chip);
+    });
+    pool.appendChild(chip);
+  });
+
+  let selectedChip = null;
+  function selectForSort(chip){
+    if(selectedChip) selectedChip.style.outline='none';
+    selectedChip = chip;
+    chip.style.outline = '3px solid var(--berry)';
+    chip.style.borderRadius = '16px';
+  }
+
+  [zRound, zLong].forEach(zone=>{
+    zone.addEventListener('click', ()=>{
+      if(!selectedChip) return;
+      const correct = selectedChip.dataset.type === zone.dataset.zone;
+      if(correct){
+        zone.appendChild(selectedChip);
+        selectedChip.classList.add('placed');
+        selectedChip.style.outline='none';
+        placed++;
+        statusEl.textContent = placed+' / 8 sorted';
+        selectedChip = null;
+        if(placed===8){ markDone('sort'); statusEl.textContent = 'All sorted! Great job. ⭐'; }
+      } else {
+        selectedChip.classList.add('wrong');
+        setTimeout(()=>selectedChip && selectedChip.classList.remove('wrong'),400);
+      }
+    });
+  });
+})();
+
+/* ---------------- Match game ---------------- */
+(function(){
+  const pairs = [
+    {shape:'sphere', a:{e:'⚽',n:'Football'}, b:{e:'🏐',n:'Beach ball'}},
+    {shape:'cylinder', a:{e:'🕯️',n:'Candle'}, b:{e:'🥤',n:'Tumbler'}},
+    {shape:'cone', a:{e:'🎉',n:'Party cap'}, b:{e:'🍦',n:'Ice-cream cone'}},
+    {shape:'cuboid', a:{e:'📦',n:'Box'}, b:{e:'🧱',n:'Brick'}}
+  ];
+  const left = document.getElementById('matchColLeft');
+  const right = document.getElementById('matchColRight');
+  const statusEl = document.getElementById('matchStatus');
+  let matched = 0;
+
+  const leftItems = pairs.map(p=>({...p.a, shape:p.shape}));
+  const rightItems = pairs.map(p=>({...p.b, shape:p.shape})).sort(()=>Math.random()-0.5);
+
+  function buildItem(container, data){
+    const el = document.createElement('div');
+    el.className='match-item';
+    el.dataset.shape = data.shape;
+    el.innerHTML = `${data.e}<span class="name">${data.n}</span>`;
+    container.appendChild(el);
+    return el;
+  }
+  leftItems.forEach(d=>buildItem(left,d));
+  rightItems.forEach(d=>buildItem(right,d));
+
+  let firstPick = null;
+  document.querySelectorAll('.match-item').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      if(el.classList.contains('matched')) return;
+      if(!firstPick){
+        firstPick = el;
+        el.classList.add('selected');
+        return;
+      }
+      if(firstPick === el){ firstPick.classList.remove('selected'); firstPick=null; return; }
+      if(firstPick.dataset.shape === el.dataset.shape && firstPick.parentElement !== el.parentElement){
+        firstPick.classList.remove('selected');
+        firstPick.classList.add('matched');
+        el.classList.add('matched');
+        matched++;
+        statusEl.textContent = matched+' / 4 pairs matched';
+        firstPick = null;
+        if(matched===4){ markDone('match'); statusEl.textContent='All matched! Nicely done. ⭐'; }
+      } else {
+        el.classList.add('wrong-flash');
+        firstPick.classList.add('wrong-flash');
+        setTimeout(()=>{
+          el.classList.remove('wrong-flash');
+          firstPick.classList.remove('wrong-flash','selected');
+          firstPick = null;
+        },450);
+      }
+    });
+  });
+})();
+
+/* ---------------- MCQ tick game ---------------- */
+(function(){
+  const questions = [
+    {q:'Similar to a ball', target:'⚽', opts:[{e:'🍉',n:'Watermelon',c:true},{e:'🧴',n:'Bottle'},{e:'📦',n:'Pencil box'},{e:'🍦',n:'Ice-cream cone'}]},
+    {q:'Similar to a cap', target:'🎉', opts:[{e:'📜',n:'Rolled paper',c:true},{e:'🕯️',n:'Candle'},{e:'🥟',n:'Samosa'},{e:'📦',n:'Box'}]},
+    {q:'Similar to a glass', target:'🥤', opts:[{e:'⚽',n:'Ball'},{e:'🧴',n:'Bottle',c:true},{e:'📦',n:'Box'},{e:'🎒',n:'Bag'}]},
+    {q:'Similar to a matchbox', target:'📦', opts:[{e:'🥟',n:'Samosa'},{e:'⚽',n:'Ball'},{e:'✏️',n:'Pencil box',c:true},{e:'📜',n:'Rolled paper'}]}
+  ];
+  const container = document.getElementById('mcqContainer');
+  let answered = 0;
+
+  questions.forEach((q,qi)=>{
+    const block = document.createElement('div');
+    block.className='mcq-block';
+    block.innerHTML = `<div class="mcq-q"><span class="target">${q.target}</span> ${q.q}?</div>
+      <div class="mcq-options" data-qi="${qi}"></div>`;
+    container.appendChild(block);
+    const optsWrap = block.querySelector('.mcq-options');
+    q.opts.forEach(o=>{
+      const opt = document.createElement('div');
+      opt.className='mcq-opt';
+      opt.innerHTML = `<div class="emo">${o.e}</div><div class="circle-check"></div><div style="font-size:.7rem;color:#7a7566;">${o.n}</div>`;
+      opt.addEventListener('click', ()=>{
+        if(optsWrap.dataset.done) return;
+        optsWrap.dataset.done = "1";
+        [...optsWrap.children].forEach(c=>c.classList.add('disabled'));
+        opt.classList.remove('disabled');
+        if(o.c){
+          opt.classList.add('correct');
+          opt.querySelector('.circle-check').textContent='✓';
+        } else {
+          opt.classList.add('incorrect');
+          opt.querySelector('.circle-check').textContent='✕';
+          const correctOpt = [...optsWrap.children][q.opts.findIndex(x=>x.c)];
+          correctOpt.classList.remove('disabled');
+          correctOpt.classList.add('correct');
+          correctOpt.querySelector('.circle-check').textContent='✓';
+        }
+        answered++;
+        if(answered===questions.length) markDone('tick');
+      });
+      optsWrap.appendChild(opt);
+    });
+  });
+})();
+
+/* ---------------- Story ---------------- */
+(function(){
+  const pages = [
+    {e:'🐑', t:"Once there was a little lamb who was going to meet her grandmother. The wolf saw the lamb and wanted to catch her."},
+    {e:'🐺', t:'"Please don\'t eat me now. Let me first go to my grandmother\'s place and grow big," said the lamb. "Okay, you may go," said the wolf.'},
+    {e:'🥁', t:'The lamb told everything about the wolf to her grandmother. The grandmother got an idea and put the lamb into a dholak and rolled it back to her house.'},
+    {e:'🏃', t:'The dholak rolled very fast and the wolf started running behind it — but round things roll fast downhill!'},
+    {e:'🏠', t:'The wolf could not catch the lamb, and she reached home safely. "Thanks, dad!" said the lamb.'}
+  ];
+  let idx = 0;
+  const emojiEl = document.getElementById('storyEmoji');
+  const textEl = document.getElementById('storyText');
+  const dotsEl = document.getElementById('storyDots');
+  const prevBtn = document.getElementById('storyPrev');
+  const nextBtn = document.getElementById('storyNext');
+
+  pages.forEach((_,i)=>{
+    const d=document.createElement('div');
+    d.className='sp-dot'+(i===0?' active':'');
+    dotsEl.appendChild(d);
+  });
+
+  function render(){
+    emojiEl.textContent = pages[idx].e;
+    textEl.textContent = pages[idx].t;
+    [...dotsEl.children].forEach((d,i)=>d.classList.toggle('active', i===idx));
+    prevBtn.disabled = idx===0;
+    nextBtn.disabled = idx===pages.length-1;
+    if(idx===pages.length-1) markDone('story');
+  }
+  prevBtn.addEventListener('click', ()=>{ if(idx>0){ idx--; render(); }});
+  nextBtn.addEventListener('click', ()=>{ if(idx<pages.length-1){ idx++; render(); }});
+  render();
+})();
+
+/* ---------------- Roll or Slide game ---------------- */
+(function(){
+  const items = [
+    {e:'⚽', n:'Football', ans:'Roll'},
+    {e:'📖', n:'Book', ans:'Slide'},
+    {e:'🍊', n:'Orange', ans:'Roll'},
+    {e:'📦', n:'Pencil box', ans:'Slide'},
+    {e:'🧴', n:'Bottle', ans:'Roll'},
+    {e:'🥛', n:'Glass', ans:'Both'},
+    {e:'🥄', n:'Spoon', ans:'Slide'},
+    {e:'📜', n:'Rolled paper cone', ans:'Slide'}
+  ];
+  const grid = document.getElementById('rsGrid');
+  const statusEl = document.getElementById('rsStatus');
+  let answered = 0;
+
+  items.forEach(it=>{
+    const card = document.createElement('div');
+    card.className='rs-card';
+    card.innerHTML = `<div class="emo">${it.e}</div><div class="name">${it.n}</div>
+      <div class="rs-btns">
+        <button class="rs-btn" data-choice="Roll">Roll</button>
+        <button class="rs-btn" data-choice="Slide">Slide</button>
+        <button class="rs-btn" data-choice="Both">Both</button>
+      </div>`;
+    grid.appendChild(card);
+    const btns = card.querySelectorAll('.rs-btn');
+    let done=false;
+    btns.forEach(b=>{
+      b.addEventListener('click', ()=>{
+        if(done) return;
+        done = true;
+        btns.forEach(x=>x.disabled=true);
+        if(b.dataset.choice === it.ans){
+          b.classList.add('chosen-correct');
+        } else {
+          b.classList.add('chosen-wrong');
+          [...btns].find(x=>x.dataset.choice===it.ans).classList.add('chosen-correct');
+        }
+        answered++;
+        statusEl.textContent = answered+' / 8 answered';
+        if(answered===8) markDone('roll');
+      });
+    });
+  });
+})();
+
+/* ---------------- Voice recorder (per section) ---------------- */
+(function(){
+  const holders = document.querySelectorAll('.rec-controls[data-rec-id]');
+  holders.forEach(holder=>{
+    const id = holder.dataset.recId;
+    const recBtn = document.createElement('button');
+    recBtn.className = 'rec-btn';
+    recBtn.innerHTML = '<span class="rec-dot"></span> Record my voice';
+    const statusSpan = document.createElement('span');
+    statusSpan.className = 'rec-status';
+    statusSpan.textContent = 'Not recorded yet';
+    holder.appendChild(recBtn);
+    holder.appendChild(statusSpan);
+
+    let mediaRecorder, chunks = [], stream, playerEl = null, recording = false;
+
+    recBtn.addEventListener('click', async ()=>{
+      if(!recording){
+        try{
+          stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+        }catch(err){
+          statusSpan.textContent = 'Mic access denied — allow microphone in your browser to record.';
+          return;
+        }
+        chunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => chunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(chunks, { type: 'audio/webm' });
+          const url = URL.createObjectURL(blob);
+          if(playerEl) playerEl.remove();
+          playerEl = document.createElement('audio');
+          playerEl.className = 'rec-player';
+          playerEl.controls = true;
+          playerEl.src = url;
+          holder.appendChild(playerEl);
+          statusSpan.textContent = 'Recorded! ▶ Listen anytime.';
+          stream.getTracks().forEach(t=>t.stop());
+        };
+        mediaRecorder.start();
+        recording = true;
+        recBtn.classList.add('recording');
+        recBtn.innerHTML = '<span class="rec-dot"></span> Stop recording';
+        statusSpan.textContent = 'Recording…';
+      } else {
+        mediaRecorder.stop();
+        recording = false;
+        recBtn.classList.remove('recording');
+        recBtn.innerHTML = '<span class="rec-dot"></span> Record again';
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
